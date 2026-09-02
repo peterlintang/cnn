@@ -60,6 +60,8 @@ num_epochs = 5
 model.train()  # 设置模型为训练模式
 
 for epoch in range(num_epochs):
+    total_correct = 0
+    total_sample = 0
     total_loss = 0
     for images, labels in train_loader:
         outputs = model(images)  # 前向传播
@@ -71,9 +73,13 @@ for epoch in range(num_epochs):
 
         total_loss += loss.item()
 
+        _, preds = torch.max(outputs, dim=1)
+        total_correct += (preds == labels).sum().item()
+        total_sample += images.size(0)
+
     print(f"Epoch [{epoch+1}/{num_epochs}], Loss: {total_loss / len(train_loader):.4f}")
     writer.add_scalar('Loss/train', total_loss / len(train_loader), epoch)
-    writer.add_scalar('Accuracy/val', 1 - total_loss / len(train_loader), epoch)
+    writer.add_scalar('Accuracy/val', total_correct / total_sample, epoch)
 
 writer.close()
 
