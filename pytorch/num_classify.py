@@ -6,6 +6,13 @@ import torch.optim as optim
 from torchvision import datasets, transforms
 import matplotlib.pyplot as plt
 
+#pip install tensorboard
+#tensorboard --logdir=runs
+from torch.utils.tensorboard import SummaryWriter
+import time
+log_dir = f"runs/exp_{time.strftime('%Y%m%d-%H%M%S')}"
+writer = SummaryWriter(log_dir)
+
 
 # 1. 数据加载与预处理
 transform = transforms.Compose([
@@ -65,6 +72,10 @@ for epoch in range(num_epochs):
         total_loss += loss.item()
 
     print(f"Epoch [{epoch+1}/{num_epochs}], Loss: {total_loss / len(train_loader):.4f}")
+    writer.add_scalar('Loss/train', total_loss / len(train_loader), epoch)
+    writer.add_scalar('Accuracy/val', 1 - total_loss / len(train_loader), epoch)
+
+writer.close()
 
 # 5. 模型测试
 model.eval()  # 设置模型为评估模式
