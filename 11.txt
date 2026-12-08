@@ -6,3 +6,14 @@
 		• powercfg -restoredefaultschemes（重置电源计划，防止因前序故障调整过最低处理器状态）
 	3. 检查后台更新：进入 设置 -> Windows 更新，检查是否有可选的“驱动程序更新”（特别是 Intel System / Chipset 芯片组驱动），全部安装并重启。
 
+
+or
+
+ 必须更新/重装的 2 个核心底层驱动
+
+• Intel 芯片组驱动（Chipset Device Software）
+	• 作用：让 Windows 系统正确识别 i3-10105 的全部逻辑核心、PCIe 通道拓扑以及处理器各层级节能状态（C-State）。旧系统残留的 G6405 底层硬件识别表会导致系统在低负载切换时调度出错。
+• Intel 管理引擎接口驱动（Intel MEI / Management Engine Interface）
+	• 作用：直接管辖电脑的睡眠、熄屏唤醒和底层电源管理（ACPI）。更换 CPU 且此前扣过 CMOS 电池后，如果 MEI 驱动通信异常，极易出现“屏幕一灭就再也唤不醒、必须长按强制重启”的现象。
+• 获取方式：直接下载运行官方的 英特尔驱动程序和支持助理（Intel DSA），它会自动扫描并帮你把核显驱动 + 芯片组驱动 + MEI 驱动一次性匹配更新到最新兼容版本，比第三方驱动软件准确得多。
+
